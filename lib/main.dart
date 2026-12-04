@@ -5,10 +5,13 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/basket_view.dart';
 import 'package:southsea_cinema/views/settings_view.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
-// sqflite (bookings) works on Android, iOS and macOS, but not in a browser.
+// Where bookings can be saved: in a browser (using the web version of SQLite
+// set up in main), or natively on Android, iOS and macOS.
 bool isSupportedPlatform() {
-  if (kIsWeb) return false;
+  if (kIsWeb) return true;
   return [
     TargetPlatform.android,
     TargetPlatform.iOS,
@@ -18,6 +21,9 @@ bool isSupportedPlatform() {
 
 // Entry point; shows a fallback screen where the database would fail.
 void main() {
+  // sqflite can't reach SQLite in a browser by itself, so point it at the
+  // WebAssembly version (web/sqlite3.wasm), which saves in browser storage.
+  if (kIsWeb) databaseFactory = databaseFactoryFfiWebNoWebWorker;
   runApp(
     isSupportedPlatform()
         ? const SouthseaCinemaApp()
@@ -37,9 +43,9 @@ class UnsupportedPlatformApp extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(24),
             child: Text(
-              'This app saves bookings with SQLite and runs on Android, iOS '
-              'or macOS only. Stop the app and run it on an Android emulator, '
-              'iOS simulator or macOS instead.',
+              'This app saves bookings with SQLite and runs in a web browser, '
+              'Android, iOS or macOS only. Stop the app and run it in Chrome '
+              'or on an Android emulator instead.',
               textAlign: TextAlign.center,
             ),
           ),
@@ -60,8 +66,10 @@ ThemeData buildTheme(
     scaffoldBackgroundColor: background,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.brand,
+      brightness: base.brightness, // Light or dark text colours to match.
       primary: text,
       surface: surface,
+      onSurface: text, // Text drawn on surfaces, e.g. drawer and list tiles.
     ),
     appBarTheme: AppBarTheme(
       backgroundColor: surface,

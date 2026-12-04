@@ -23,8 +23,11 @@ Programming Applications and Programming Languages (M30235) coursework.
 ## Supported platforms
 
 The app stores bookings with `sqflite`, which runs on **Android**, **iOS** and
-**macOS**. It does not run in a web browser, Windows or Linux; on those
-targets the app shows a message explaining this instead.
+**macOS**. In a **web browser** (Chrome), `main()` switches `sqflite` to the
+WebAssembly version of SQLite from `sqflite_common_ffi_web`, using
+`web/sqlite3.wasm`, and bookings are kept in the browser's storage. Windows and
+Linux are not set up; on those targets the app shows a message explaining this
+instead.
 
 ## Project structure
 
@@ -45,12 +48,11 @@ test/                Mirrors the lib/ folders
 
 ```bash
 flutter pub get
-flutter devices
-flutter run -d macos
+flutter run -d chrome
 ```
 
-Replace `macos` with the id of your Android emulator or iOS simulator from
-`flutter devices` to run there instead.
+To run on an Android emulator or iOS simulator instead, replace `chrome` with
+its id from `flutter devices`.
 
 ## Testing
 
