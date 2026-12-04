@@ -6,15 +6,15 @@ class NavDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Background comes from the theme's drawerTheme.
     return Drawer(
-      backgroundColor: AppColors.background,
       child: SafeArea(
         child: ListView(
           children: [
             Container(
               height: 60,
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              color: AppColors.surface,
+              color: Theme.of(context).colorScheme.surface,
               child: Row(
                 children: [
                   const Expanded(
@@ -53,7 +53,7 @@ class DrawerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(title, style: const TextStyle(color: AppColors.textPrimary)),
+      title: Text(title),
       onTap: () {
         Navigator.pop(context); // Close drawer first.
         Navigator.pushNamed(context, route);

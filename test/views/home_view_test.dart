@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:southsea_cinema/main.dart';
 import 'package:southsea_cinema/views/movie_listing_view.dart';
 import 'package:southsea_cinema/widgets/movie_card.dart';
@@ -11,8 +13,12 @@ const films = [
 ];
 
 void main() {
-  // Stops one test reusing another test's unfinished asset read.
-  setUp(rootBundle.clear);
+  setUp(() {
+    rootBundle.clear(); // Stops one test reusing another's unfinished read.
+    // The app reads the saved theme, so give it empty in-memory preferences.
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
 
   testWidgets('Home page displays its title, movie cards and booking buttons', (
     WidgetTester tester,

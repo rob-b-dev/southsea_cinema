@@ -79,7 +79,8 @@ class CinemaDatabase {
     final rows = await db.rawQuery(
       'SELECT MAX(booking_number) AS max_num FROM bookings',
     );
-    final max = rows.first['max_num'] as int?; // MAX gives null on an empty table.
+    // MAX gives null on an empty table.
+    final max = rows.first['max_num'] as int?;
     return max == null ? 1001 : max + 1;
   }
 
