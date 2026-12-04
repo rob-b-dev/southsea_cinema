@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart'; // Required Flutter standard library.
-import 'package:southsea_cinema/constants.dart'; // Global constants for config.
+import 'package:flutter/material.dart';
+import 'package:southsea_cinema/constants.dart';
 
 class NavDrawer extends StatelessWidget {
   const NavDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Background comes from the theme's drawerTheme.
     return Drawer(
       child: SafeArea(
         child: ListView(
@@ -43,7 +42,6 @@ class NavDrawer extends StatelessWidget {
   }
 }
 
-// One menu item; opens the named route when tapped.
 class DrawerTile extends StatelessWidget {
   final String title;
   final String route;
@@ -55,7 +53,7 @@ class DrawerTile extends StatelessWidget {
     return ListTile(
       title: Text(title),
       onTap: () {
-        Navigator.pop(context); // Close drawer first.
+        Navigator.pop(context);
         Navigator.pushNamed(context, route);
       },
     );

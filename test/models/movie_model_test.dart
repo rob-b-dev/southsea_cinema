@@ -41,7 +41,6 @@ void main() {
     });
 
     test('fromJson converts a whole-number price to a double', () {
-      // Spread copies movieJson, then overrides price with an int.
       final movie = Movie.fromJson({...movieJson, 'price': 6});
 
       expect(movie.price, isA<double>());

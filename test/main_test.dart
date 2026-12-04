@@ -8,7 +8,6 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/main.dart';
 
-// The theme mode the running MaterialApp is currently using.
 ThemeMode? currentThemeMode(WidgetTester tester) =>
     tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode;
 
@@ -56,7 +55,6 @@ void main() {
   testWidgets('saved light mode loads, and the switch changes and saves it', (
     WidgetTester tester,
   ) async {
-    // Pretend the user chose light mode last time.
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.withData({prefDarkMode: false});
     await tester.pumpWidget(const SouthseaCinemaApp());

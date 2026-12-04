@@ -6,7 +6,6 @@ import 'package:southsea_cinema/main.dart';
 import 'package:southsea_cinema/views/movie_listing_view.dart';
 import 'package:southsea_cinema/widgets/movie_card.dart';
 
-// Expected card title and ticket price for each film.
 const films = [
   ('Spirited Away (PG)', '£7.50'),
   ('Back to the Future (PG)', '£6.00'),
@@ -14,8 +13,7 @@ const films = [
 
 void main() {
   setUp(() {
-    rootBundle.clear(); // Stops one test reusing another's unfinished read.
-    // The app reads the saved theme, so give it empty in-memory preferences.
+    rootBundle.clear();
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
   });
@@ -24,7 +22,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
-    await tester.pumpAndSettle(); // Wait for the JSON films to load.
+    await tester.pumpAndSettle();
 
     expect(find.text('Southsea Cinema'), findsOneWidget);
     expect(find.byType(MovieCard), findsNWidgets(films.length));
@@ -34,7 +32,6 @@ void main() {
     }
   });
 
-  // One booking test is generated per film.
   for (final (title, price) in films) {
     testWidgets('Booking $title opens its listing and adds to order', (
       WidgetTester tester,
@@ -42,7 +39,6 @@ void main() {
       await tester.pumpWidget(const SouthseaCinemaApp());
       await tester.pumpAndSettle();
 
-      // BOOK NOW button inside the card showing this title.
       final bookNow = find.descendant(
         of: find.widgetWithText(MovieCard, title),
         matching: find.text('BOOK NOW'),

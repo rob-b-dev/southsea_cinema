@@ -3,10 +3,9 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/app_bar.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
-// Settings page; the app passes in the current choice and a callback.
 class SettingsView extends StatefulWidget {
   final bool darkMode;
-  final ValueChanged<bool> onDarkModeChanged; // Function taking a bool.
+  final ValueChanged<bool> onDarkModeChanged;
 
   const SettingsView({
     super.key,
@@ -19,8 +18,6 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
-  // Local copy: an open page is not rebuilt with the app's new value,
-  // so the switch keeps track of its own position.
   late bool _darkMode;
 
   @override
@@ -45,7 +42,7 @@ class _SettingsViewState extends State<SettingsView> {
             value: _darkMode,
             onChanged: (value) {
               setState(() => _darkMode = value);
-              widget.onDarkModeChanged(value); // App switches theme and saves.
+              widget.onDarkModeChanged(value);
             },
           ),
         ],

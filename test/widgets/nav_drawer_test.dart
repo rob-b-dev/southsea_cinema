@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
 void main() {
-  // A page with the drawer, plus a stand-in page for the basket route.
   Future<void> openDrawer(WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -11,7 +10,7 @@ void main() {
         routes: {'/basket': (context) => const Text('Basket page')},
       ),
     );
-    await tester.tap(find.byIcon(Icons.menu)); // The drawer's menu button.
+    await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
   }
 

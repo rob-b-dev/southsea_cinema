@@ -5,7 +5,6 @@ import 'package:southsea_cinema/widgets/app_bar.dart';
 import 'package:southsea_cinema/widgets/movie_card.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
-// Home page; stateful because films load asynchronously from the JSON asset.
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
 
@@ -14,20 +13,18 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-  // Both null while loading; one is set when loading finishes.
   List<Movie>? _movies;
   String? _error;
 
   @override
   void initState() {
     super.initState();
-    _loadMovies(); // initState can't be async, so it starts the load here.
+    _loadMovies();
   }
 
   Future<void> _loadMovies() async {
     try {
       final movies = await MovieRepository().loadMoviesFromAsset();
-      // The user may have left the page during the await.
       if (!mounted) return;
       setState(() => _movies = movies);
     } catch (error) {
@@ -38,7 +35,6 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    // Local copies let Dart promote the nullable fields after the null checks.
     final movies = _movies;
     final error = _error;
 

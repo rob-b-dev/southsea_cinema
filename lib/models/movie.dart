@@ -5,7 +5,7 @@ class Movie {
   final String ageRating;
   final String screeningTime;
   final double price;
-  final String posterPath; // Must match a file in assets/images/.
+  final String posterPath;
 
   const Movie({
     required this.id,
@@ -17,15 +17,13 @@ class Movie {
     required this.posterPath,
   });
 
-  // Builds a Movie from one decoded JSON object.
   factory Movie.fromJson(Map<String, dynamic> json) {
     return Movie(
-      id: json['id'] as String, // Type cast; check at runtime when known
+      id: json['id'] as String,
       title: json['title'] as String,
       synopsis: json['synopsis'] as String,
       ageRating: json['ageRating'] as String,
       screeningTime: json['screeningTime'] as String,
-      // num accepts 6 or 7.5; toDouble() makes both a double.
       price: (json['price'] as num).toDouble(),
       posterPath: json['posterPath'] as String,
     );

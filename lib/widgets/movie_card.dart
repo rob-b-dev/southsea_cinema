@@ -12,13 +12,12 @@ class MovieCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      // Colour comes from the theme's cardTheme, so it suits light and dark.
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12, // Same gap between every child.
+          spacing: 12,
           children: [
             Text(
               '${movie.title} (${movie.ageRating})',

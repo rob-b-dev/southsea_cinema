@@ -8,8 +8,6 @@ import 'package:southsea_cinema/views/settings_view.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
-// Where bookings can be saved: in a browser (using the web version of SQLite
-// set up in main), or natively on Android, iOS and macOS.
 bool isSupportedPlatform() {
   if (kIsWeb) return true;
   return [
@@ -19,10 +17,7 @@ bool isSupportedPlatform() {
   ].contains(defaultTargetPlatform);
 }
 
-// Entry point; shows a fallback screen where the database would fail.
 void main() {
-  // sqflite can't reach SQLite in a browser by itself, so point it at the
-  // WebAssembly version (web/sqlite3.wasm), which saves in browser storage.
   if (kIsWeb) databaseFactory = databaseFactoryFfiWebNoWebWorker;
   runApp(
     isSupportedPlatform()
@@ -55,7 +50,6 @@ class UnsupportedPlatformApp extends StatelessWidget {
   }
 }
 
-// One function builds both themes, so light and dark only differ in colours.
 ThemeData buildTheme(
   ThemeData base, {
   required Color background,
@@ -66,10 +60,10 @@ ThemeData buildTheme(
     scaffoldBackgroundColor: background,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.brand,
-      brightness: base.brightness, // Light or dark text colours to match.
+      brightness: base.brightness,
       primary: text,
       surface: surface,
-      onSurface: text, // Text drawn on surfaces, e.g. drawer and list tiles.
+      onSurface: text,
     ),
     appBarTheme: AppBarTheme(
       backgroundColor: surface,
@@ -82,7 +76,6 @@ ThemeData buildTheme(
   );
 }
 
-// Root widget; stateful because the light/dark choice can change while running.
 class SouthseaCinemaApp extends StatefulWidget {
   const SouthseaCinemaApp({super.key});
 
@@ -91,7 +84,7 @@ class SouthseaCinemaApp extends StatefulWidget {
 }
 
 class _SouthseaCinemaAppState extends State<SouthseaCinemaApp> {
-  bool _darkMode = true; // Dark is the default look.
+  bool _darkMode = true;
 
   @override
   void initState() {
@@ -99,14 +92,12 @@ class _SouthseaCinemaAppState extends State<SouthseaCinemaApp> {
     _loadDarkMode();
   }
 
-  // Reads the saved choice; null (never saved) keeps dark mode.
   Future<void> _loadDarkMode() async {
     final saved = await SharedPreferencesAsync().getBool(prefDarkMode);
     if (!mounted) return;
     setState(() => _darkMode = saved ?? true);
   }
 
-  // Called by the settings switch: update the app now and save for next time.
   Future<void> _setDarkMode(bool value) async {
     setState(() => _darkMode = value);
     await SharedPreferencesAsync().setBool(prefDarkMode, value);
@@ -129,7 +120,6 @@ class _SouthseaCinemaAppState extends State<SouthseaCinemaApp> {
         surface: AppColors.surface,
         text: AppColors.textPrimary,
       ),
-      // Picks which of the two themes above is used.
       themeMode: _darkMode ? ThemeMode.dark : ThemeMode.light,
       routes: {
         '/': (context) => const HomeView(),

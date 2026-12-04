@@ -16,7 +16,6 @@ const movie = Movie(
 void main() {
   final basket = BasketRepository.instance;
 
-  // The singleton keeps its items between tests, so empty it before each one.
   setUp(basket.clear);
 
   test('starts empty with a zero total', () {

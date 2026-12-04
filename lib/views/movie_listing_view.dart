@@ -8,33 +8,29 @@ import 'package:southsea_cinema/widgets/app_bar.dart';
 import 'package:southsea_cinema/widgets/cinema_button.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
-// Movie listing widget; displays film chosen on the home page.
 class MovieListingView extends StatefulWidget {
-  final Movie movie; // Film passed in from the MovieCard that was tapped.
+  final Movie movie;
 
   const MovieListingView({super.key, required this.movie});
 
-  // Implement abstract createState() method.
   @override
   State<MovieListingView> createState() => _MovieListingViewState();
 }
 
 class _MovieListingViewState extends State<MovieListingView> {
   int _ticketQuantity = 1;
-  String _bookingMessage = ''; // Shown after "Add to order"; empty until then.
+  String _bookingMessage = '';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CinemaAppBar(),
       drawer: const NavDrawer(),
-      // Scrolls the page on short screens instead of overflowing.
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        // widget.movie reads the film from the parent StatefulWidget.
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12, // Same gap between every child.
+          spacing: 12,
           children: [
             Text(
               '${widget.movie.title} (${widget.movie.ageRating})',
@@ -56,13 +52,11 @@ class _MovieListingViewState extends State<MovieListingView> {
               initialSelection: _ticketQuantity,
               onSelected: (int? value) {
                 if (value != null) {
-                  // setState rebuilds the page with the chosen quantity.
                   setState(() {
                     _ticketQuantity = value;
                   });
                 }
               },
-              // Collection for; builds one entry per quantity from 1 to 5.
               dropdownMenuEntries: [
                 for (var i = 1; i <= 5; i++)
                   DropdownMenuEntry(value: i, label: '$i'),

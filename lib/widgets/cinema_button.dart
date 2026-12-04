@@ -4,7 +4,7 @@ import 'package:southsea_cinema/constants.dart';
 class CinemaButton extends StatelessWidget {
   final String label;
   final VoidCallback
-      onPressed; // Function with no arguments and no return value.
+      onPressed;
 
   const CinemaButton({
     super.key,

@@ -8,7 +8,6 @@ import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:southsea_cinema/views/basket_view.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-// Builds a test film with the given title.
 Movie buildMovie(String title) => Movie(
       id: title,
       title: title,
@@ -25,7 +24,6 @@ void main() {
   final basket = BasketRepository.instance;
   final db = CinemaDatabase.instance;
 
-  // Empty basket and a fresh, empty in-memory database before each test.
   setUp(() async {
     basket.clear();
     sqfliteFfiInit();
@@ -39,7 +37,6 @@ void main() {
 
   tearDown(db.close);
 
-  // Database work is real async work, so it runs inside runAsync.
   Future<void> showBasket(WidgetTester tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(const MaterialApp(home: BasketView()));
@@ -89,7 +86,7 @@ void main() {
     }
     await showBasket(tester);
 
-    await tester.tap(find.byKey(const Key('delete1'))); // Index 1 = middle.
+    await tester.tap(find.byKey(const Key('delete1')));
     await tester.pump();
 
     expect(find.text('1 x First - £7.50'), findsOneWidget);
@@ -113,7 +110,7 @@ void main() {
 
     expect(basket.getItems(), isEmpty);
     expect(find.text('Booking 1001 saved'), findsOneWidget);
-    expect(find.text('Booking #1001'), findsOneWidget); // Listed below.
+    expect(find.text('Booking #1001'), findsOneWidget);
   });
 
   testWidgets('checkout keeps the basket when saving fails', (
@@ -121,7 +118,6 @@ void main() {
   ) async {
     basket.addItem(TicketItem(movie: movie, quantity: 2));
     await showBasket(tester);
-    // Removing the table makes the next save throw an error.
     await tester.runAsync(() async {
       await (await db.database).execute('DROP TABLE bookings');
     });
@@ -150,7 +146,6 @@ void main() {
     await showBasket(tester);
 
     expect(find.text('Summary 1002\n01/11/2026 10:00'), findsOneWidget);
-    // A smaller y position means higher up the screen.
     final newestY = tester.getTopLeft(find.text('Booking #1002')).dy;
     final oldestY = tester.getTopLeft(find.text('Booking #1001')).dy;
     expect(newestY, lessThan(oldestY));

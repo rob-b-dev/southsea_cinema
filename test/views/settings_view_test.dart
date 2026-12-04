@@ -5,7 +5,7 @@ import 'package:southsea_cinema/views/settings_view.dart';
 void main() {
   testWidgets('dark mode switch shows the current choice and reports changes',
       (WidgetTester tester) async {
-    bool? reported; // Records what the switch sent to the callback.
+    bool? reported;
     await tester.pumpWidget(
       MaterialApp(
         home: SettingsView(

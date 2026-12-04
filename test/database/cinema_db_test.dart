@@ -3,7 +3,6 @@ import 'package:southsea_cinema/database/cinema_db.dart';
 import 'package:southsea_cinema/models/booking.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-// Test fixture: a booking with the given number, summary and total.
 Booking buildBooking(int number, String summary, double total) => Booking(
       bookingNumber: number,
       summary: summary,
@@ -14,7 +13,6 @@ Booking buildBooking(int number, String summary, double total) => Booking(
 void main() {
   final db = CinemaDatabase.instance;
 
-  // Before each test: a fresh, empty in-memory database (no sample bookings).
   setUp(() async {
     sqfliteFfiInit();
     db.setDatabase(
@@ -25,7 +23,6 @@ void main() {
     );
   });
 
-  // After each test, even a failed one: close it so no rows leak.
   tearDown(db.close);
 
   test('insertBooking stores a booking and returns its id', () async {
